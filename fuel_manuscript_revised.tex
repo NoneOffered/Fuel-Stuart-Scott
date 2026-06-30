@@ -1,0 +1,604 @@
+﻿%% Elsevier Fuel submission manuscript
+%% !TeX program = pdflatex
+%% Overleaf: pdfLaTeX + BibTeX + pdfLaTeX x2
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{csquotes}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{textcomp}
+
+\graphicspath{{Images/}}
+
+\newcommand{\fitTable}[1]{%
+  \begin{adjustbox}{max width=\textwidth,center}%
+  #1%
+  \end{adjustbox}%
+}
+
+\bibliographystyle{elsarticle-num}
+
+\hypersetup{hidelinks}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Techno-economic and carbon-intensity assessment of lignin--methanol oil production for marine fuel applications}
+
+\author[durham]{Stuart Scott}
+\ead{stuartsscott08@gmail.com}
+\author[shell]{Neal Morgan}
+\ead{N.Morgan@shell.com}
+\author[shell]{Aldo Caiazzo}
+\ead{Aldo.Caiazzo@shell.com}
+\author[durham]{Andrew Smallbone\corref{cor}}
+\ead{andrew.smallbone@durham.ac.uk}
+
+\cortext[cor]{Corresponding author.}
+\address[durham]{Department of Engineering, Durham University, Durham, UK}
+\address[shell]{Advanced Feedstock Management, Shell Projects and Technology, Shell Centre, York Road, London SE1 7NA, UK}
+
+
+\begin{abstract}
+Maritime fuel decarbonisation requires alternatives compatible with emerging methanol bunkering infrastructure, yet few lignin-derived routes have been assessed at process scale under transparent economic and carbon-intensity metrics. This study evaluates lignin--methanol oil (LiMO)---a blend of crude lignin oil from mild thermolytic solvolysis with methanol---as a methanol-compatible marine fuel pathway. A chemical process flowsheet model was developed for production of 25~wt\% LiMO at 200\,\textdegree C, with techno-economic analysis across technical lignin (Protobind) and pseudo-waste lignin scenarios at pilot and commercial scale. Minimum selling price (MSP), carbon intensity and energy return on investment (EROI) were quantified under UK cost and emission-factor assumptions. MSP was estimated at \pounds 15--21/GJ and carbon intensity at 94--105~kgCO$_2$e/GJ; methanol dominated both cost and emissions because it serves as solvent and major fuel component. Tenfold scale-up reduced MSP by only \pounds 0.37--0.65/GJ, reflecting OPEX dominance by methanol and feedstock. Waste lignin improved EROI toward unity (maximum 1.04), but most scenarios remained below net energy breakeven. LiMO is technically viable but should be framed as a methanol-enhancing or biomethanol-extending blend rather than a standalone low-carbon fuel. Meaningful improvement requires higher solvolysis yield, heat integration, char valorisation and access to low-carbon methanol and heat.
+\end{abstract}
+
+\begin{keyword}
+Lignin valorisation \sep Lignin--methanol oil \sep Marine fuel \sep Techno-economic analysis \sep Methanol \sep Carbon intensity \sep Aspen Plus
+\end{keyword}
+
+\begin{highlights}
+\item Chemical process flowsheet model developed for lignin--methanol oil (LiMO) marine fuel production.
+\item Minimum selling price estimated at £15.76–20.66/GJ across feedstock and scale scenarios.
+\item Methanol dominates cost and carbon intensity as both solvent and final fuel component.
+\item Solvolysis yield is the key technical lever for improving waste-lignin economics..
+\item LiMO is best positioned as a methanol-enhancing blend, not a standalone fuel..
+\end{highlights}
+
+\end{frontmatter}
+
+%% =============================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+International shipping accounts for approximately 2.9\% of global greenhouse-gas emissions and remains heavily dependent on residual fuel oils that are difficult to decarbonise at scale \cite{marine:emissions}. Regulatory pressure is intensifying: the IMO 2020 global sulphur cap has constrained heavy fuel oil quality, and proposed global measures including carbon pricing on shipping fuels are accelerating interest in alternative marine energy carriers \cite{IMO:2020,IMO:carbon:levy}. Among near-term options, methanol is receiving substantial vessel and bunkering investment because it can be handled within evolving dual-fuel engine platforms and port infrastructure \cite{Clarksons2025,methanol:uk:interest}. However, neat methanol has a low lower heating value (LHV; \textasciitilde20~MJ/kg), poor cetane characteristics and high effective fuel cost per unit energy, limiting its appeal as a sole marine fuel without blending or co-firing strategies.
+
+Lignin comprises up to 30\% of lignocellulosic biomass and is generated in large quantities from pulp and paper and emerging bioethanol industries \cite{second:most:abundant}. Its aromatic, carbon-dense structure makes lignin an attractive feedstock for liquid fuels, yet conventional pyrolysis and upgrading routes often produce highly oxygenated, acidic oils that require costly hydrotreatment before use \cite{pyro:acidity,CHEN2025135455}. Mild solvolytic depolymerisation in polar solvents offers an alternative that preserves higher-energy aromatic structures at moderate temperature \cite{Kouris:et:al}. When methanol is used as solvent, the resulting crude lignin oil (CLO) can be blended directly with methanol to form lignin--methanol oil (LiMO), avoiding hydrogen-intensive upgrading while remaining compatible with methanol marine fuel logistics \cite{marine:engine,kumar:et:al}.
+
+LiMO is therefore best understood not as a standalone replacement for conventional marine fuels, but as a methanol-enhancing blend in which lignin oligomers increase energy density, improve ignition-related properties relative to neat methanol and potentially extend limited biomethanol supply \cite{marine:engine}. Experimental work has demonstrated engine operability and fuel stability at lignin fractions of 25--30~wt\%, with sulphur contents below maritime limits \cite{marine:engine,sulphur:lignins}. What remains unresolved is how feedstock quality, solvolysis yield, methanol price and process scale jointly determine the economic and carbon performance of LiMO production---particularly in a UK context where lignin-rich residues from paper and bioethanol projects may become available \cite{speedbird}.
+
+This study addresses that gap through an Aspen Plus techno-economic and carbon-intensity assessment of 25~wt\% LiMO production via mild thermolytic lignin methanolysis at 200\,\textdegree C. The objectives are to: (i)~quantify MSP, carbon intensity and EROI for technical lignin and pseudo-waste lignin at pilot and commercial scale; (ii)~identify dominant cost and emission drivers; (iii)~evaluate sensitivity to yield, ash content, methanol price and recovery efficiency; and (iv)~interpret results in terms of LiMO's role as a methanol-extending marine fuel pathway rather than an energy-positive standalone fuel.
+
+%% =============================================================================
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Pyrolysis oils}
+Conventional thermochemical conversion routes, particularly fast pyrolysis, are widely studied for lignocellulosic valorisation. Condensed bio-oils can be obtained at yields up to 80\% on a dry feed basis \cite{pyro:what:is:it}, but typically contain high oxygen levels ($>$30~wt\%), substantial water and strongly acidic pH (2--3) \cite{pyro:30:percent,pyro:acidity}. These properties reduce energy density, compromise stability and limit direct use as marine fuels without upgrading. Catalytic hydrodeoxygenation (HDO) can improve properties sufficiently for bunker fuel standards \cite{CHEN2025135455}, but hydrogen demand and elevated operating conditions dominate costs; techno-economic analyses indicate that even mildly hydrotreated bio-oils remain uncompetitive with conventional fuel oils \cite{CHEN2025135455}.
+
+Lignin-rich feedstocks offer a structural advantage over whole-biomass pyrolysis because their aromatic framework is naturally more carbon dense. Pathways that preserve rather than fully deoxygenate this structure may therefore deliver fuel blends with higher heating values than typical pyrolysis oils---shifting the design question from extensive upgrading of oxygenated bio-oils toward selective conversion of an underutilised biorefinery residue.
+
+\subsection{Lignin solvolysis}
+Lignin chars readily under conventional pyrolysis conditions, motivating solvolytic depolymerisation. Kleinert and Barth demonstrated lignin-to-liquid (LtL) solvolysis at 380\,\textdegree C with formic acid, achieving high yields and HHVs approaching conventional fuel oils \cite{kleinert}. However, formic acid consumption and long reaction times constrain economics, favouring high-value chemical applications over bulk marine fuels. Catalytic hydrogenolysis can achieve high conversion and product HHVs \cite{Zhang:et:al}, but hydrogen cost, catalyst deactivation and feedstock contaminants (sulphur, alkali metals) limit scalability \cite{YE:et:al}.
+
+Milder non-catalytic solvolysis is more aligned with industrial fuel production. Kouris et al.\ demonstrated thermolytic solvolysis of soda lignin at 200\,\textdegree C, producing CLO with minimal charring \cite{Kouris:et:al}. Selective cleavage of $\beta$-$O$-4 linkages, coupled with solvent capping of reactive intermediates, limits repolymerisation; methanol solubilised up to 61~wt\% of lignin with low solvent loss. Resulting CLOs have moderate HHVs (\textasciitilde30~MJ/kg) and remain viscous and acidic, but avoid the severity and hydrogen inputs of LtL or HDO routes.
+
+\subsection{Lignin--methanol oil}
+The compatibility between CLO from mild methanolysis and methanol as a marine fuel carrier is increasingly recognised. Methanol's polarity enables blending without further HDO, simplifying the production train relative to drop-in bio-heavy fuel oil pathways. Lazzaro et al.\ showed that a 25~wt\% LiMO blend has reduced viscosity compared with heavier CLO blends, enabling pumping under two-stroke marine engine conditions \cite{marine:engine}. Kumar et al.\ demonstrated thermodynamic stability at lignin concentrations $\geq$30~wt\%, attributed to methanol--lignin interactions and network formation that resists sedimentation under shear \cite{kumar:et:al}.
+
+Combustion studies indicate stable dual-fuel marine operation with a small diesel pilot fraction \cite{marine:engine}. LiMO may therefore integrate with developing methanol bunkering infrastructure \cite{Clarksons2025}, while mild methanolysis can reduce fuel sulphur content \cite{sulphur:lignins,Kouris:et:al}. Commercial demonstrations such as Vertoro's GEM25 (25~wt\% lignin) report sulphur below 0.02~wt\%, within IMO limits \cite{marine:engine}.
+
+In summary: conventional pyrolysis oils require substantial upgrading; lignin solvolysis can preserve higher-energy aromatic structures at milder conditions; LiMO may integrate with methanol marine fuel infrastructure---yet the combined effects of feedstock quality, yield, methanol cost and process energy on economic and carbon performance are not well resolved at process scale. This study provides that assessment.
+
+%% =============================================================================
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Process modelling}
+A process flowsheet was constructed in Aspen Plus V14 for techno-economic analysis (TEA). The model produces 25~wt\% LiMO (25~wt\% solubilised lignin in methanol), selected as a representative near-term marine blend with minimal upgrading requirements \cite{marine:engine}. Reactor conditions were fixed at 200\,\textdegree C, 55~bar and 30~min residence time, with a lignin:methanol ratio of 1:5 (w/v), consistent with literature reporting favourable yields without char fouling \cite{Kouris:et:al}.
+
+The configuration comprises three sections (Fig.~\ref{fig:processoverview}; Table~\ref{Tab:processoverview}): feed preparation and pressurisation ($B_1$--$B_4$), solvolysis ($B_5$), and downstream separation and methanol recovery ($B_6$--$B_9$). A heat exchanger ($B_3$) recovers effluent heat to preheat feed, reducing external heating in $B_4$. Solids are removed in $B_6$; flash separation ($B_7$) controls the final lignin:methanol ratio; methanol is recovered from solid ($B_8$, 90\% base case) and liquid ($B_9$, 95\% base case) streams. A distillation column prevents water accumulation in the recycle loop. Figs.~\ref{fig:flowsheet-first} and \ref{fig:flowsheet-second} show the complete Aspen Plus flowsheet upstream and downstream of filtration.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{Lumping.pdf}
+    \caption{Schematic representation of lumped product streams used in the solvolysis reactor model.}
+    \label{fig:lumping}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{overview.drawio.pdf}
+    \caption{Simplified flowsheet of the LiMO production process. Block labels correspond to Table~\ref{Tab:processoverview}.}
+    \label{fig:processoverview}
+\end{figure}
+
+\begin{table}[t]
+\caption{Key assumptions and flowsheet detail for Aspen Plus blocks.}
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c c c p{5.5cm} c}
+\toprule
+\textbf{Block} & \textbf{Unit operation} & \textbf{Aspen type} & \textbf{Key assumptions} & \textbf{Utilities} \\
+\midrule
+$B_{1}$ & Feed pump & Pump & Lignin--methanol slurry at 25\,\textdegree C & Electricity \\
+$B_{2}$ & Mixer & Mixer & Ideal mixing & -- \\
+$B_{3}$ & Heat exchanger & HeatX & Feed preheated to \textasciitilde150\,\textdegree C & -- \\
+$B_{4}$ & Heater & Heater & Feed to 200\,\textdegree C & Steam \\
+$B_{5}$ & Solvolysis reactor & RYield & Isothermal; literature yields & -- \\
+$B_{6}$ & Solid separator & Sep2 & Complete solids removal & -- \\
+$B_{7}$ & Flash separator & Flash2 & Controls LiMO blend ratio & Steam \\
+$B_{8}$ & Solids dryer & Flash2 & 90\% MeOH recovery (base) & Steam \\
+$B_{9}$ & Distillation & RadFrac & 95\% MeOH recovery (base) & Steam, cooling \\
+-- & Boiler & -- & 85\% thermal efficiency & -- \\
+\bottomrule
+\end{tabular}
+\label{Tab:processoverview}
+\end{table}
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]{FlowsheetFirstHalf.pdf}
+    \caption{Aspen Plus flowsheet truncated at the filtration step.}
+    \label{fig:flowsheet-first}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.92\textheight,keepaspectratio]{FlowsheetSecondHalf.pdf}
+    \caption{Aspen Plus flowsheet downstream of the filter.}
+    \label{fig:flowsheet-second}
+\end{figure}
+\end{landscape}
+
+Due to uncertain solvolysis kinetics, the reactor was modelled with an \emph{RYield} block using experimental product distributions for Protobind (PB) 1000 technical lignin \cite{Kouris:et:al,kouris:patent}. A lumped-parameter framework (Fig.~\ref{fig:lumping}) decomposed feed into solubilised lignin, char, insoluble residue, light gases and methanol losses, represented with conventional and non-conventional components using literature elemental analyses \cite{Kouris:et:al,directliq}. Elemental mass closure was verified relative to 300~g of dry lignin input; methanol consumption was modelled via direct removal after the solvolysis reactor, so methanol mass remained constant across \emph{RYield} (Tables~\ref{tab:massbalance-base} and \ref{tab:massbalance-waste}).
+
+\begin{table}[t]
+\centering
+\caption{Base case elemental mass balance and \emph{RYield} product distribution.}
+\label{tab:massbalance-base}
+\renewcommand{\arraystretch}{1.15}
+\small
+\fitTable{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Stream} & \textbf{Mass (g)} & \textbf{C (g)} & \textbf{H (g)} & \textbf{O (g)} & \textbf{S (g)} & \textbf{Mass fraction} \\
+\midrule
+\multicolumn{7}{l}{\textit{Input}} \\
+Protobind 1000 & 300.00 & 174.64 & 16.76 & 100.55 & 2.06 & -- \\
+Methanol & 1186.50 & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\textit{Outputs}} \\
+Soluble lignin & 191.25 & 122.21 & 11.86 & 56.42 & 0.77 & 0.1287 \\
+Insoluble & 36.00 & 20.34 & 1.84 & 13.72 & 0.11 & 0.0242 \\
+Char (incl.\ ash) & 69.00 & 31.52 & 2.86 & 27.44 & 1.19 & 0.0464 \\
+Gases (total) & 3.75 & 0.57 & 0.21 & 2.97 & 0 & 0.0025 \\
+\midrule
+CO$_2$ & 1.50 & 0.41 & -- & 1.09 & -- & 0.0010 \\
+CO & 0.375 & 0.16 & -- & 0.21 & -- & 0.0003 \\
+H$_2$O & 1.875 & -- & 0.21 & 1.67 & -- & 0.0013 \\
+Methanol & 1186.50 & -- & -- & -- & -- & 0.7982 \\
+\midrule
+\textbf{Total} & 1486.50 & & & & & 1.0000 \\
+\textbf{Balance error} & -- & 0.00 & 0.00 & 0.00 & 0.00 & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Waste case elemental mass balance and \emph{RYield} product distribution.}
+\label{tab:massbalance-waste}
+\renewcommand{\arraystretch}{1.15}
+\small
+\fitTable{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Stream} & \textbf{Mass (g)} & \textbf{C (g)} & \textbf{H (g)} & \textbf{O (g)} & \textbf{S (g)} & \textbf{Mass fraction} \\
+\midrule
+\multicolumn{7}{l}{\textit{Input}} \\
+Pseudo-waste lignin & 300.00 & 160.38 & 15.39 & 92.34 & 1.89 & -- \\
+Methanol & 1186.50 & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\textit{Outputs}} \\
+Soluble lignin & 110.20 & 70.42 & 6.83 & 32.51 & 0.44 & 0.0741 \\
+Insoluble & 33.06 & 18.68 & 1.69 & 12.60 & 0.10 & 0.0222 \\
+Char (incl.\ ash) & 153.29 & 70.76 & 6.68 & 44.50 & 1.35 & 0.1031 \\
+Gases (total) & 3.44 & 0.52 & 0.19 & 2.73 & 0.00 & 0.0023 \\
+\midrule
+CO$_2$ & 1.38 & 0.38 & -- & 1.00 & -- & 0.0009 \\
+CO & 0.34 & 0.15 & -- & 0.20 & -- & 0.0002 \\
+H$_2$O & 1.72 & -- & 0.19 & 1.53 & -- & 0.0012 \\
+Methanol & 1186.50 & -- & -- & -- & -- & 0.7982 \\
+\midrule
+\textbf{Total} & 1486.50 & & & & & 1.0000 \\
+\textbf{Balance error} & -- & 0.00 & 0.00 & 0.00 & 0.00 & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Feedstock and yield assumptions}
+Lignin feed was characterised using ultimate and proximate analysis of Protobind 1000 and pseudo-waste lignin (Tables~\ref{tab:composition-base} and \ref{tab:composition-waste}). All components were modelled dry in Aspen Plus; elemental weight percentages are not ash-free. Waste lignin was represented as a less reactive, higher-ash variant of Protobind to isolate yield and ash effects; char acts as a slack variable to accommodate ash and lower lignin yields. Feed was modelled on a dry basis; practical feed moisture was assumed at 5\% for technical lignin (2--5\% for Protobind). For the waste case, an external drying step reduced moisture from 40 to 5~wt\% using a 70\%-efficient dryer; drying energy was included in process energy and OPEX but excluded from technical-lignin feed cost (assumed pre-dried at purchase). Sulphur was included; nitrogen, chlorine and other trace contaminants were excluded. Total acid number was not modelled but is assumed acceptable for 25~wt\% LiMO based on literature \cite{marine:engine}.
+
+\begin{table}[t]
+\centering
+\caption{Base case ultimate and proximate analysis and corresponding HHV of lumped solid parameters used in Aspen.}
+\label{tab:composition-base}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\fitTable{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Component} & \textbf{C (\%)} & \textbf{H (\%)} & \textbf{O (\%)} & \textbf{S (\%)} & \textbf{HHV (GJ/t)} & \textbf{Ash (\%)} & \textbf{FC (\%)} & \textbf{VM (\%)} \\
+\midrule
+Protobind 1000 & 58.212 & 5.586 & 33.516 & 0.686 & 27.6 & 2 & 28.65 & 69.35 \\
+Soluble lignin & 63.9 & 6.2 & 29.5 & 0.4 & 29.7 & 0 & 20 & 80 \\
+Insoluble & 56.5 & 5.1 & 38.1 & 0.3 & 25.9 & 0 & 35 & 65 \\
+Char & 45.6766 & 4.1397 & 39.7707 & 1.7174 & -- & 8.696 & 46.30 & 45.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Waste case ultimate and proximate analysis and corresponding HHV of lumped solid parameters. Waste lignin is modelled as a high-ash Protobind with lower reactivity/yield.}
+\label{tab:composition-waste}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\fitTable{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Component} & \textbf{C (\%)} & \textbf{H (\%)} & \textbf{O (\%)} & \textbf{S (\%)} & \textbf{HHV (GJ/t)} & \textbf{Ash (\%)} & \textbf{FC (\%)} & \textbf{VM (\%)} \\
+\midrule
+Pseudo-waste lignin & 53.46 & 5.13 & 30.78 & 0.63 & 27.6 & 10 & 26.31 & 63.69 \\
+Soluble lignin & 63.9 & 6.2 & 29.5 & 0.4 & 29.7 & 0 & 20 & 80 \\
+Insoluble & 56.5 & 5.1 & 38.1 & 0.3 & 25.9 & 0 & 35 & 65 \\
+Char & 46.16 & 4.36 & 27.21 & 0.88 & -- & 21.39 & 39.86 & 38.74 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Product yields were taken from Kouris et al.\ \cite{Kouris:et:al,kouris:patent}, with complementary data from patent and paper sources where gaps existed. Fixed methanol consumption of 1.1~wt\% (relative to lignin) was assumed. Solubilised lignin HHV was held invariant across cases (\textasciitilde29.7~GJ/t), consistent with mild solvolysis literature on waste residues \cite{directliq}; performance differences were therefore driven by yield and blend composition rather than product quality shifts.
+
+Ash was treated as inert diluent assigned to the char lump in $B_5$, with yield fractions adjusted per Supplementary Information SI-1. Char served as a slack variable for elemental closure; char carbon content is likely underestimated and no economic value was assigned to char in the base analysis. Unaccounted lignin mass was assigned to light gases (50\% CO$_2$, 40\% H$_2$O, 10\% CO) to close elemental balance \cite{directliq}. Methanol gaseous losses were neglected based on literature to 300\,\textdegree C \cite{directliq}. Mass, elemental and energy balances were verified in Aspen and spreadsheets (Supplementary Information SI-2).
+
+\subsection{Energy and EROI metrics}
+Energy return on investment was defined as:
+\begin{equation}
+    \mathrm{EROI} = \frac{E_{\mathrm{LiMO}}}{E_{\mathrm{lignin}} + E_{\mathrm{MeOH}} + E_{\mathrm{process}}}
+\end{equation}
+where $E_{\mathrm{LiMO}}$ is LiMO energy output, $E_{\mathrm{lignin}}$ and $E_{\mathrm{MeOH}}$ are lignin and makeup methanol energy inputs, and $E_{\mathrm{process}}$ is process and utility energy from drying through final product. Upstream feedstock cultivation and capital embodied energy were excluded. For waste lignin, upstream lignin energy was set to zero per co-product allocation guidelines \cite{BSI14044:2006}; drying energy remained in $E_{\mathrm{process}}$ for all cases. Fuel energies used LHV. EROI $>$ 1 indicates net positive energy within this boundary.
+
+Process efficiency isolated conversion of feed energy into LiMO:
+\begin{equation}
+\eta_{\mathrm{process}} = \frac{\dot{m}_{\mathrm{LiMO}}\, \mathrm{LHV}_{\mathrm{LiMO}}}{\dot{m}_{\mathrm{lignin}}\, \mathrm{LHV}_{\mathrm{lignin}} + \dot{M}_{\mathrm{MeOH}}\, \mathrm{LHV}_{\mathrm{MeOH}}}
+\end{equation}
+
+LiMO LHV was calculated from a weighted mixture of solubilised lignin and methanol:
+\begin{equation}
+    \mathrm{LHV}_{\mathrm{LiMO}} = x\cdot \mathrm{LHV}_{\mathrm{Sol}} + y\cdot \mathrm{LHV}_{\mathrm{MeOH}}
+\end{equation}
+where $x$ and $y$ are the mass fractions of solubilised lignin and methanol. Lignin LHVs were derived from literature HHV values using \cite{LHV:formula}:
+\begin{equation}
+    \mathrm{LHV}_{\mathrm{Biomass}} = \mathrm{HHV} - 22.815H
+\end{equation}
+where HHV is in MJ/kg and $H$ is hydrogen content (wt\%) on a dry basis.
+
+\subsection{Economic assumptions}
+MSP was defined as the fuel price covering annualised capital and operating expenditure per unit of fuel energy output:
+\begin{equation}
+    \mathrm{MSP} = \frac{\text{Annualised CAPEX} + \text{OPEX}}{\text{Annual fuel energy output}}
+\end{equation}
+MSP is reported in \pounds/GJ (2026 currency year) on an LHV basis. USD costs were converted at 0.75~\pounds/USD where required.
+
+CAPEX was estimated from Aspen equipment sizing supplemented by manual reactor and filter estimates (Supplementary Information SI-3). A 75~m$^3$ stainless-steel-clad reactor was sized from residence time and throughput; commercial scale used five 150~m$^3$ parallel reactors scaled by a 0.6 power law \cite{Turton}. Total installed cost used a Lang factor of 4, 10\% contingency and 15\% working capital \cite{TowlerSinnott}. A 20-year lifetime and 10\% discount rate gave a capital recovery factor of 0.1174 \cite{CRF-citation}. CAPEX uncertainty of $-$30\% to +50\% was applied in sensitivity analysis \cite{Turton}. Full breakdowns are in Supplementary Information SI-4.
+
+OPEX components and sources are summarised in Table~\ref{tab:opex}. Utilities used UK industrial prices (Quarterly Energy Prices, December 2025) with 2026 climate-change levy rates \cite{QEP,GOVUK:carb:levy}. Grey methanol was priced at \pounds 225/t (\textasciitilde\$300/t five-year average); biomethanol sensitivity used \pounds 1000/t \cite{ArgusMethanol2026}. Plant uptime was 8000~h/year. Char value was neglected.
+
+\begin{table}[t]
+\caption{OPEX components and estimation basis.}
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l l l}
+\toprule
+\textbf{Cost component} & \textbf{Basis} & \textbf{Source} \\
+\midrule
+Lignin feedstock & \pounds/tonne & \cite{LigninRichFeedstocks2026,Kouris:et:al} \\
+Methanol & \pounds/tonne & \cite{ArgusMethanol2026} \\
+Steam & \pounds/kWh & \cite{QEP,GOVUK:carb:levy} \\
+Electricity & \pounds/kWh & \cite{QEP,GOVUK:carb:levy} \\
+Cooling water & \pounds/m$^3$ & \cite{TowlerSinnott} \\
+Labour & Turton correlation & \cite{Turton} \\
+Maintenance & 3\% of TCI/year & \cite{TowlerSinnott} \\
+Operating supplies & 15\% of maintenance & \cite{Peters2003} \\
+Insurance & 1\% of TCI/year & \cite{TowlerSinnott} \\
+Supervision & 15\% of labour & \cite{Peters2003} \\
+\bottomrule
+\end{tabular}
+\label{tab:opex}
+\end{table}
+
+\subsection{Emission factors and carbon-intensity calculation}
+Process carbon intensity (kgCO$_2$e per GJ LiMO) was estimated using the factors in Table~\ref{tab:emission_factors}, applied to lignin, methanol makeup, steam, electricity and cooling within the production boundary. Grey methanol (106.5~kgCO$_2$e/GJ) was the base blending component \cite{MethanolInstitute2022}. Medium-pressure steam was generated from natural gas (0.2027~kgCO$_2$e/kWh); biogas steam (0.02841~kgCO$_2$e/kWh) was explored in sensitivity scenarios \cite{DESNZconv:factors}. Waste lignin was assigned zero upstream emissions \cite{BSI14044:2006,Moretti2021}. This should be interpreted as a process-boundary carbon-intensity assessment rather than a full well-to-wake or cradle-to-grave marine fuel LCA.
+
+\begin{table}[t]
+\caption{Emission factors used in carbon-intensity analysis.}
+\centering
+\small
+\begin{tabular}{l l c}
+\toprule
+\textbf{Feedstock/utility} & \textbf{Basis} & \textbf{Value} \\
+\midrule
+Protobind (PB) & kgCO$_2$e/kg & 0.5 \\
+PB pseudo-waste & kgCO$_2$e/kg & 0 \\
+Methanol & kgCO$_2$e/GJ & 106.5 \\
+Biomethanol & kgCO$_2$e/GJ & 35 \\
+Natural gas & kgCO$_2$e/kWh & 0.2027 \\
+Biogas & kgCO$_2$e/kWh & 0.02841 \\
+Electricity & kgCO$_2$e/kWh & 0.177 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize{Utility factors are cradle-to-grave. Waste lignin assigned zero upstream emissions per co-product guidelines.}
+\label{tab:emission_factors}
+\end{table}
+
+\subsection{Scenario definitions}
+Two feedstock scenarios---base (technical lignin) and waste---were evaluated at pilot and commercial ($10\times$ throughput) scale (Table~\ref{tab:scenarios}). Throughputs were set to produce 100,000 and 1,000,000~t/year of solubilised lignin at 8000~h/year operation, defining lignin and methanol flow rates via yield and blend ratio. Sensitivity analysis varied the parameters listed in Table~\ref{tab:sens-summary}.
+
+\begin{table}[t]
+\caption{Key parameters for base and waste scenarios (pilot scale; commercial scale = $10\times$ throughput).}
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c}
+\toprule
+\textbf{Parameter} & \textbf{Base case} & \textbf{Waste case} \\
+\midrule
+Lignin feed & Protobind & PB pseudo-waste \\
+Lignin cost (\pounds/t) & 560$^{a}$ & 45$^{a}$ \\
+Methanol cost (\pounds/t) & 225 / 1000$^{b}$ & 225 / 1000$^{b}$ \\
+Drying required & No & Yes \\
+Lignin throughput (t/h) & 19.6 & 19.6 \\
+MeOH throughput (t/h) & 77.5 & 77.5 \\
+Feed ash (wt\%) & 2 & 10 \\
+CLO yield (wt\% lignin) & 63.75 & 40 \\
+Char yield (wt\% lignin) & 23 & 46.8 \\
+$B_8$ MeOH recovery (\%) & 90 & 90 \\
+$B_9$ MeOH recovery (\%) & 95 & 95 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize{$^{a}$Sourced from nearby biorefinery with minor transport. $^{b}$Grey / biomethanol sensitivity.}
+\label{tab:scenarios}
+\end{table}
+
+%% =============================================================================
+\section{Results and discussion}
+\label{sec:results}
+
+\subsection{Cost and carbon-intensity breakdown}
+Table~\ref{tab:economic-results} and Table~\ref{tab:performance-results} summarise the techno-economic and performance results for the four modelled cases. MSP for 25 wt\% LiMO with grey methanol ranged from \pounds 15.76--20.66/GJ across the four scale--feedstock combinations, exceeding the energy-equivalent cost of grey methanol alone (\(\sim\)\pounds 10/GJ at \pounds 225/t). This is expected: at low methanol prices, solvolysis adds cost and functions as a fuel-upgrading step rather than a cost-reduction pathway. Even with zero-cost lignin and 60\% yield at pilot scale, MSP remained \pounds 262/t (\(\sim\)\pounds 12/GJ product), indicating a floor set by methanol and process energy.
+
+The process is OPEX-dominated. Lignin and methanol feedstocks account for the majority of annual operating cost; annualised CAPEX contributes only a small fraction of total cost per GJ. Methanol dominates emissions for the same reason: it constitutes approximately 75 wt\% of the final fuel and its makeup carries the grey-methanol carbon intensity, while process utilities contribute secondarily through steam demand.
+
+Carbon intensity (94.7~kgCO$_2$e/GJ base; 104.5~kgCO$_2$e/GJ waste) remained close to grey methanol (106.5~kgCO$_2$e/GJ). Assigning zero upstream emissions to waste lignin yielded only modest reduction because lower yield (40 vs.\ 63.75~wt\%) increased methanol circulation, solids handling and steam duty for separation and drying. Higher char formation entrained additional methanol, further increasing utility loads.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Economic results for the four modelled LiMO production cases.}
+\label{tab:economic-results}
+\adjustbox{max width=\textwidth,center}{%
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Metric} & \textbf{Pilot base} & \textbf{Scale base} & \textbf{Pilot waste} & \textbf{Scale waste} \\
+\hline
+\multicolumn{5}{l}{\textit{Capital costs}} \\
+Solvolysis  & 4,890,000 & 37,164,000 & 4,890,000 & 37,164,000 \\
+reactor(s) [\pounds] & & & &  \\ 
+Distillation system [\pounds] & 3,980,400 & 15,845,972 & 3,980,400 & 15,845,972 \\
+Filter unit [\pounds] & 1,500,000 & 5,971,500 & 1,500,000 & 5,971,500 \\
+Other equipment [\pounds] & 1,706,700 & 6,794,373 & 1,706,700 & 6,794,373 \\
+Total FCI [\pounds] & 12,077,100 & 65,775,845 & 12,077,100 & 65,775,845 \\
+Total CAPEX [\pounds] & 15,096,375 & 82,219,806 & 15,096,375 & 82,219,806 \\
+Annualised  & 1,772,314 & 9,652,605 & 1,772,314 & 9,652,605 \\
+CAPEX [\pounds/yr] & & & &  \\ 
+\hline
+\multicolumn{5}{l}{\textit{Operating costs}} \\
+Lignin  & 88,200,000 & 882,000,000 & 7,056,000 & 70,560,000 \\
+feedstock [\pounds/yr] & & & &  \\ 
+Methanol  & 73,500,004 & 735,000,040 & 47,174,267 & 471,742,667 \\
+makeup [\pounds/yr] & & & &  \\ 
+Utilities [\pounds/yr] & 15,230,520 & 152,305,086 & 24,041,500 & 240,529,239 \\
+Labour +  & 2,530,000 & 2,990,000 & 2,530,000 & 2,990,000 \\
+overheads [\pounds/yr]& & & &  \\ 
+Total OPEX [\pounds/yr] & 179,997,956 & 1,775,222,151 & 81,350,622 & 788,748,932 \\
+\hline
+\multicolumn{5}{l}{\textit{Cost performance}} \\
+MSP [\pounds/tonne] & 454.51 & 446.30 & 360.94 & 346.69 \\
+MSP [\pounds/GJ] & 20.66 & 20.29 & 16.41 & 15.76 \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Energy, carbon and fuel-performance results for the four modelled LiMO production cases.}
+\label{tab:performance-results}
+\small
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Metric} & \textbf{Pilot base} & \textbf{Scale base} & \textbf{Pilot waste} & \textbf{Scale waste} \\
+\hline
+EROI [--] & 0.73 & 0.73 & 0.85 & 0.85 \\
+Process efficiency,  & 0.83 & 0.83 & 0.64 & 0.64 \\
+$\eta_{\mathrm{process}}$ [--] & & & & \\ 
+Carbon  & 94.7 & 94.7 & 104.5 & 104.5 \\
+intensity [kgCO$_2$e/GJ] & & & & \\ 
+Sulphur content [wt\%] & 0.1 & 0.1 & 0.1 & 0.1 \\
+LHV [GJ/tonne] & 22.0 & 22.0 & 22.0 & 22.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{CO2e.pdf}
+    \caption{CO$_2$e emissions breakdown and MSP for 25~wt\% LiMO at pilot scale under varying biomethanol fractions and steam sources. BC and WC denote base and waste cases; \% is biomethanol fraction. Error bars reflect uncertainty in methanol, lignin and biogas costs and carbon intensities.}
+    \label{fig:CO2e}
+\end{figure}
+
+Figure~\ref{fig:CO2e} illustrates biomethanol and biogas sensitivity. Methanol makeup dominates emissions; biogas steam reduces intensity most in the waste case where steam demand is elevated. At 100\% biomethanol, MSP approaches the assumed biomethanol market value (\textasciitilde\pounds 50/GJ) because methanol dominates OPEX---the process acts primarily as an upgrading step. At 60\% yield in the waste case, MSP falls to \pounds 42.32/GJ, undercutting biomethanol by \textasciitilde\pounds 10/GJ and confirming yield as a critical lever.
+
+Char and insoluble solids remain poorly characterised economically. If valorised as biochar (\pounds 400--1000/t), this stream could offset MSP \cite{biochardemonstrator2026}; assigning zero value is conservative.
+
+\subsection{Scale-up effects}
+Tenfold scale-up reduced MSP by only \pounds 0.37/GJ (base) and \pounds 0.65/GJ (waste), reflecting limited leverage from reduced annualised CAPEX per GJ when feedstock and methanol OPEX dominate. The waste case showed a proportionally larger MSP reduction because lower lignin cost shifted the relative weight of capital. These results caution against assuming that commercial scale alone will close the gap with conventional or neat methanol fuels without concurrent methanol cost reduction or yield improvement. This indicates that process optimisation, yield improvement and process input decarbonisation are more important than scale-up alone.
+
+\subsection{EROI and process efficiency}
+Figure~\ref{fig:EROI} shows EROI sensitivity. Technical lignin cases remain below unity (EROI 0.73) because upstream lignin energy is counted in the numerator boundary. Waste lignin improves EROI to 0.85 at base yield, with a maximum of 1.04 under favourable yield assumptions---but most scenarios remain at or below breakeven. This indicates that the value proposition is not net energy production; LiMO may still be justified if lignin incorporation improves methanol fuel quality (LHV, cetane-related behaviour), extends biomethanol supply or enables use of low-cost waste lignin that would otherwise be discarded.
+
+Treating char as an energy product (LHV 20~MJ/kg) raises waste-case EROI to 1.12, highlighting char characterisation as a priority. Process efficiency $\eta_{\mathrm{process}}$ falls from 0.83 to 0.64 in the waste case due to lower lignin conversion. EROI was unchanged between pilot and commercial scale under current utility-modelling assumptions.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{EROI.pdf}
+    \caption{EROI across sensitivity scenarios. Dashed line indicates EROI = 1.}
+    \label{fig:EROI}
+\end{figure}
+
+\subsection{Sensitivity analysis}
+Table~\ref{tab:sens-summary} lists the parameters varied in sensitivity analysis. Base-case MSP sensitivity (Fig.~\ref{fig:base:case:sens}) confirms methanol and lignin price as primary drivers, with approximately linear yield effects through increased methanol circulation and steam demand at low conversion. Methanol recovery variations in $B_8$ and $B_9$ have limited impact because the dominant methanol ``loss'' is intentional retention in the final LiMO product.
+
+\begin{table}[t]
+\centering
+\caption{Parameters varied in sensitivity analysis.}
+\label{tab:sens-summary}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Base-case range explored} \\
+\midrule
+Lignin price & Waste and technical feedstock cost uncertainty \\
+Methanol price & Grey and biomethanol market values \\
+Solvolysis yield (CLO) & 40--63.75~wt\% (scenario bounds) \\
+Methanol recovery ($B_8$, $B_9$) & 85--95\% \\
+Feedstock ash & 2--10~wt\% \\
+Biomethanol fraction & 0--100\% \\
+Process steam & Natural gas vs.\ biogas \\
+CAPEX & $-30\%$ to $+50\%$ uncertainty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the waste case (Fig.~\ref{fig:waste:case:sens}), methanol price remains dominant but yield becomes the leading secondary factor---the main opportunity for cost reduction when lignin is low cost. Ash content further compounds cost through yield dilution and increased solids handling.
+
+\begin{figure}[t]
+\centering
+    \includegraphics[width=\linewidth]{BaseCaseBiggest.pdf}
+    \caption{Sensitivity of base-case MSP to parameter uncertainty. Low-sensitivity parameters use a secondary axis.}
+    \label{fig:base:case:sens}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{WasteCaseBiggest.pdf}
+    \caption{Sensitivity of waste-case MSP to key parameters including feedstock ash. Lignin price varied within waste-feedstock cost uncertainty.}
+    \label{fig:waste:case:sens}
+\end{figure}
+
+\subsection{Implications for marine methanol fuels}
+These results position LiMO as a methanol-enhancing pathway rather than a standalone low-carbon marine fuel. Under grey-methanol assumptions, carbon intensity remains comparable to conventional methanol; economic competitiveness depends on whether the blend delivers sufficient fuel-property improvement (energy density, ignition behaviour, sulphur compliance) to justify the solvolysis step. Waste lignin improves economics and EROI but does not remove methanol dependency: methanol remains both the majority fuel component and the dominant cost and emission contributor.
+
+For maritime decarbonisation, LiMO may be most relevant where biomethanol supply is constrained and lignin residues are available at low cost, or where blending increases the effective energy content of methanol-fuelled vessels. Realising this potential requires experimental validation on representative waste lignin, higher solvolysis yields, heat integration to reduce steam OPEX, char valorisation and access to low-carbon methanol and process heat.
+
+The present study does not assign an economic premium to improved fuel properties such as viscosity, stability, ignition behaviour or energy density. Any market value associated with LiMO beyond energy content would therefore need to be established through engine testing and fuel-standard compliance assessment.
+
+%% =============================================================================
+\section{Limitations and further work}
+\label{sec:limitations}
+
+This yield-based Aspen model provides a transparent first-order TEA but carries important limitations. Waste lignin yields and product distributions are extrapolated from technical lignin data and require experimental validation. Feedstock moisture effects are simplified via a fixed drying step; alternative water-management strategies could alter energy demand. Gaseous product speciation is assumed and may be incomplete, though gas-phase emissions are minor relative to methanol and steam. Char composition and valorisation potential are uncertain; assigning zero value biases MSP and EROI conservatively. Methanol consumption was held constant at 1.1~wt\% despite likely feedstock dependence. Electricity demand was tied primarily to pumping and may underestimate solids-handling loads, particularly for high-ash feeds. Pinch analysis and detailed heat integration were not undertaken. A kinetic reactor model would improve scale-up confidence.
+
+Future work should prioritise: (i)~experimental methanolysis of UK-relevant waste lignin streams with full product and char characterisation; (ii)~pinch analysis and utility optimisation; (iii)~evaluation of higher lignin blend ratios toward bio-heavy fuel oil applications; (iv)~engine testing of fuel properties (viscosity, stability, combustion) under representative marine conditions; and (v)~integration scenarios with low-carbon methanol and renewable process heat.
+
+%% =============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+This study presented a techno-economic and carbon-intensity assessment of 25~wt\% lignin--methanol oil production via mild thermolytic solvolysis for UK marine fuel applications. The principal conclusions are:
+
+\begin{itemize}
+    \item LiMO production is technically feasible under the modelled conditions (200\,\textdegree C, 55~bar, 25~wt\% lignin blend) using an Aspen Plus flowsheet with literature-based yield distributions.
+    \item MSP is estimated at \pounds 15.76--20.66/GJ (\pounds 346.69--454.51/t) across pilot and commercial scenarios with technical and pseudo-waste lignin.
+    \item Carbon intensity remains close to grey methanol (94.7--104.5~kgCO$_2$e/GJ vs.\ 106.5~kgCO$_2$e/GJ for grey methanol) unless low-carbon methanol and low-carbon process heat are used.
+    \item Methanol dominates both cost and emissions because it is simultaneously solvent, recovered recycle stream and major final-fuel component.
+    \item Feedstock quality and solvolysis yield are critical: the waste case demonstrates improved economics but higher carbon intensity when yield falls to 40~wt\%.
+    \item LiMO should be viewed as a methanol-enhancing or biomethanol-extending route, not automatically as a standalone sustainable marine fuel; EROI remains near unity in most scenarios (0.73--0.85 base range; maximum 1.04 under favourable waste-lignin assumptions).
+    \item Further work should prioritise waste-lignin experimental validation, product and char characterisation, heat integration, higher blend ratios and engine/fuel-property testing.
+\end{itemize}
+
+%% =============================================================================
+\section*{Acknowledgements}
+This article was delivered by the UK National Clean Maritime Research Hub established on the 1st September 2023 supported by the UK Department for Transport (DfT) as part of the UK Shipping Office for Reducing Emissions (UK SHORE) Programme, and Engineering and Physical Sciences Research Council (EPSRC) [grant number EP/Y024605/1].
+
+The authors acknowledge the support of Durham University and Shell Projects and Technology in the development of this work.
+
+%% =============================================================================
+\section*{CRediT author statement}
+
+Stuart Scott: Conceptualisation, Methodology, Software, Validation, 
+Formal analysis, Investigation, Data curation, Writing -- original draft, 
+Visualisation.
+
+Neal Morgan: Supervision, Methodology, Writing -- review \& editing.
+
+Aldo Caiazzo: Supervision, Methodology, Writing -- review \& editing.
+
+Andrew Smallbone: Supervision, Conceptualisation, Writing -- review \& editing, 
+Project administration.
+
+\section*{Declarations}
+
+\subsection*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+%\subsection*{Generative AI and writing tools}
+%Generative AI tools were used only to support language editing and readability. All research design, modelling, analysis, interpretation and conclusions are the authors' own.
+
+%\subsection*{Data availability}
+%The data supporting this study are available within the article and its supplementary information. Additional model files will be made available on reasonable request to the corresponding author.
+
+%% =============================================================================
+\section*{Supplementary information}
+Yield-adjustment methods for ash and waste lignin (SI-1), full energy balance tables (SI-2), CAPEX equipment sizing calculations (SI-3) and complete CAPEX/OPEX expenditure breakdowns (SI-4) are provided in the Supplementary Information document.
+
+%% =============================================================================
+\bibliography{references}
+
+\end{document}
+

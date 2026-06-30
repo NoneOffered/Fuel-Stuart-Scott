@@ -1,0 +1,22 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.bbl
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.spl
+*.run.xml
+*.bcf
+*.nav
+*.snm
+*.vrb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

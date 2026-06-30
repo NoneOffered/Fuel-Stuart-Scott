@@ -1,0 +1,74 @@
+Suggested supplementary information — Fuel submission
+Manuscript: Techno-economic and carbon-intensity assessment of lignin–methanol oil production for marine fuel applications
+
+The following material is recommended for relocation from the main manuscript appendices to Supplementary Information (SI). Each item should be cross-referenced from the main text.
+
+--------------------------------------------------------------------------------
+SI-1. Aspen Plus flowsheet details
+--------------------------------------------------------------------------------
+• Full Aspen Plus flowsheet diagrams (feed preparation through filtration; downstream separation and recovery).
+• Block list with Aspen unit types and connectivity.
+• Corresponds to former Appendix: Flowsheet Model.
+
+--------------------------------------------------------------------------------
+SI-2. Elemental mass balance calculations
+--------------------------------------------------------------------------------
+• Base case and waste case elemental mass balances relative to 300 g dry lignin input.
+• RYield product distribution tables with C, H, O, S closure.
+• Corresponds to former Appendix: Elemental Mass Balance.
+
+--------------------------------------------------------------------------------
+SI-3. Feedstock compositional data
+--------------------------------------------------------------------------------
+• Ultimate and proximate analysis of Protobind 1000, pseudo-waste lignin, soluble lignin, insoluble fraction and char.
+• HHV/LHV values and biomass LHV correlation application.
+• Corresponds to former Appendix: Compositional Data & Fuel Energies.
+
+--------------------------------------------------------------------------------
+SI-4. Yield-adjustment method for ash and waste lignin
+--------------------------------------------------------------------------------
+• Ash-adjusted RYield fraction formula.
+• Char mass balance and methanol entrainment factor (K ≈ 0.96).
+• Sep2 fractional separation encoding.
+• Corresponds to former Appendix: Ash & Char Handling.
+
+--------------------------------------------------------------------------------
+SI-5. Energy balance tables
+--------------------------------------------------------------------------------
+• Stream-by-stream mass and energy balance (ṁ, T, P, H, Q, W) for all major process streams.
+• Corresponds to former Appendix: Mass & Energy Balance.
+
+--------------------------------------------------------------------------------
+SI-6. CAPEX equipment sizing and scaling
+--------------------------------------------------------------------------------
+• Reactor volume sizing from throughput, residence time and lignin:methanol ratio.
+• Pressure vessel thickness, material costs and Lang factor application.
+• Filter cost estimate and commercial-scale reactor scaling (five 150 m³ reactors).
+• Corresponds to former Appendix: Reactor & Filter Sizing.
+
+--------------------------------------------------------------------------------
+SI-7. OPEX assumptions
+--------------------------------------------------------------------------------
+• Full OPEX component breakdown at pilot and commercial scale for base and waste cases.
+• Equipment-level CAPEX tables with installed costs.
+• Corresponds to former Appendix: Complete Expenditure Breakdowns.
+
+--------------------------------------------------------------------------------
+SI-8. Full sensitivity-analysis data
+--------------------------------------------------------------------------------
+• Parameter ranges and baseline values for base and waste case sensitivity studies.
+• Tabulated or graphical data underlying Figs. 5–7 (MSP, EROI and biomethanol fraction scenarios).
+• Optional: tornado chart numerical outputs.
+
+--------------------------------------------------------------------------------
+Suggested SI file naming convention
+--------------------------------------------------------------------------------
+• Supplementary_Information.pdf (combined) OR
+• SI1_Flowsheet.pdf, SI2_MassBalance.pdf, … as separate files per journal upload limits.
+
+--------------------------------------------------------------------------------
+Main-text cross-reference examples
+--------------------------------------------------------------------------------
+• “Full Aspen Plus flowsheet details are provided in Supplementary Information SI-1.”
+• “Elemental mass balance tables are given in Supplementary Information SI-2.”
+• “Complete CAPEX and OPEX breakdowns are reported in Supplementary Information SI-7.”
