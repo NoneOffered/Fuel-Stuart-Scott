@@ -9,6 +9,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{caption}
@@ -22,178 +23,33 @@
 \hypersetup{hidelinks}
 \captionsetup{font=small,labelfont=bf}
 
+% Keep floats near their sections; avoid dumping at document end
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+
+\newcommand{\fitTable}[1]{%
+  \begin{adjustbox}{max width=\linewidth,center}%
+  #1%
+  \end{adjustbox}%
+}
+
 \title{\textbf{Supplementary Information}\\[0.75em]
 \large Techno-economic and carbon-intensity assessment of lignin--methanol oil production for marine fuel applications}
-\author{Stuart Scott, A. Smallbone, Neal Morgan, A. Caiazzo}
+\author{Stuart Scott, Neal Morgan, Aldo Caiazzo, Andrew Smallbone}
 \date{}
 
 \begin{document}
 \maketitle
 
-\noindent This document supports the main manuscript submitted to \textit{Fuel}. Sections SI-1--SI-8 provide Aspen flowsheet detail, mass and energy balances, compositional data, yield-adjustment methods, equipment sizing, and full economic breakdowns referenced in the main text.
+\noindent This document supports the main manuscript submitted to \textit{Fuel}. Aspen flowsheet diagrams, elemental mass balances, compositional data and sensitivity-analysis parameters are presented in the main article. Sections SI-1--SI-4 below provide yield-adjustment methods, energy balance tables, equipment sizing and full economic breakdowns referenced in the main text.
 
 \tableofcontents
-\newpage
+\clearpage
 
-\section{SI-1: Aspen Plus flowsheet details}
-\label{si:flowsheet}
-
-\begin{figure}[h]
-    \centering
-    % Try width instead of height to let it fill the landscape orientation
-    \includegraphics[width=\textwidth]{FlowsheetFirstHalf.pdf} 
-    \caption{Aspen Plus flowsheet truncated at the filtration step.}
-    \label{fig:flowsheet-first}
-\end{figure}
-
-\begin{figure}[h]
-    \centering
-    % Try width instead of height to let it fill the landscape orientation
-    \includegraphics[width=0.85\textwidth]{FlowsheetSecondHalf.pdf} 
-    \caption{Aspen Plus flowsheet downstream of the filter.}
-    \label{fig:flowsheet-second}
-\end{figure}
-
-\newpage
-\section{SI-2: Elemental mass balance calculations}
-\label{si:massbalance}
-Mass balance was evaluated relative to 300 g of dry lignin input. Methanol consumption was modelled via direct removal directly after the solvolysis reactor, hence why methanol mass remained constant across RYield. 
-
-\begin{table}[h!]
-\centering
-  \caption{\protect\centering Base case elemental mass balance and RYield product distribution}
-  \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Stream} & \textbf{Mass (g)} & \textbf{C (g)} & \textbf{H (g)} & \textbf{O (g)} & \textbf{S (g)} & \textbf{Mass Fraction} \\
-\hline
-\textbf{Input} \\
-Protobind 1000 & 300.00 & 174.64 & 16.76 & 100.55 & 2.06 & -- \\
-Methanol & 1186.50 & -- & -- & -- & -- & -- \\
-\hline
-\textbf{Outputs} \\
-Soluble Lignin & 191.25 & 122.21 & 11.86 & 56.42 & 0.77 & 0.1287 \\
-Insoluble & 36.00 & 20.34 & 1.84 & 13.72 & 0.11 & 0.0242 \\
-Char (incl. ash) & 69.00 & 31.52 & 2.86 & 27.44 & 1.19 & 0.0464 \\
-Gases (total) & 3.75 & 0.57 & 0.21 & 2.97 & 0 & 0.0025 \\
-\hline
-CO$_2$ & 1.50 & 0.41 & -- & 1.09 & -- & 0.0010 \\
-CO & 0.375 & 0.16 & -- & 0.21 & -- & 0.0003 \\
-H$_2$O & 1.875 & -- & 0.21 & 1.67 & -- & 0.0013 \\
-Methanol & 1186.50 & -- & -- & -- & -- & 0.7982 \\
-\hline
-\textbf{Total} & 1486.50 & & & & & 1.0000 \\
-\hline
-\textbf{Balance Error} & -- & 0.00 & 0.00 & 0.00 & 0.00 & -- \\
-\hline
-\end{tabular}
-\end{table}
-
-\begin{table}[h!]
-\centering
-\caption{\protect\centering Waste case elemental mass balance and RYield product distribution }
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Stream} & \textbf{Mass (g)} & \textbf{C (g)} & \textbf{H (g)} & \textbf{O (g)} & \textbf{S (g)} & \textbf{Mass Fraction} \\
-\hline
-\textbf{Input} \\
-Psuedo-waste Lignin & 300.00 & 160.38 & 15.39 & 92.34 & 1.89 & -- \\
-Methanol & 1186.50 & -- & -- & -- & -- & -- \\
-\hline
-\textbf{Outputs} \\
-Soluble Lignin & 110.20 & 70.42 & 6.83 & 32.51 & 0.44 & 0.0741 \\
-Insoluble & 33.06 & 18.68 & 1.69 & 12.60 & 0.10 & 0.0222 \\
-Char (incl. ash) & 153.29 & 70.76 & 6.68 & 44.50 & 1.35 & 0.1031 \\
-Gases (total) & 3.44 & 0.52 & 0.19 & 2.73 & 0.00 & 0.0023 \\
-\hline
-CO$_2$ & 1.38 & 0.38 & -- & 1.00 & -- & 0.0009 \\
-CO & 0.34 & 0.15 & -- & 0.20 & -- & 0.0002 \\
-H$_2$O & 1.72 & -- & 0.19 & 1.53 & -- & 0.0012 \\
-Methanol & 1186.50 & -- & -- & -- & -- & 0.7982 \\
-\hline
-\textbf{Total} & 1486.50 & & & & & 1.0000 \\
-\hline
-\textbf{Balance Error} & -- & 0.00 & 0.00 & 0.00 & 0.00 & -- \\
-\hline
-\end{tabular}
-\end{table}
-
-\newpage
-\section{SI-3: Feedstock compositional data and fuel energies}
-\label{si:composition}
-\subsection{Lumped Parameter Compositions}
-All components were modelled as dry in Aspen Plus. Elemental weight percentages are not ash-free. These tables act as a comparison for how the waste and base case inputs and outputs differed, primarily how the char is used as a slack variable to soak up the ash and allow for lower lignin yields to be tested. 
-\begin{table}[h]
-\centering
-\caption{Base case ultimate and proximate analysis and corresponding HHV of lumped solid parameters used in Aspen}
-
-\renewcommand{\arraystretch}{1.25}
-
-\begin{tabular}{lcccccccccc}
-\hline
-\textbf{Component} & \textbf{C (\%)} & \textbf{H (\%)} & \textbf{O (\%)} & \textbf{S (\%)} & \textbf{HHV (GJ/t)} & \textbf{Ash (\%)} & \textbf{FC (\%)} & \textbf{VM (\%)} \\
-\hline
-
-Protobind 1000 & 58.212 & 5.586 & 33.516 & 0.686 & 27.6  & 2 & 28.65 & 69.35 \\
-
-Soluble Lignin & 63.9 & 6.2 & 29.5 & 0.4 & 29.7 & 0 & 20 & 80 \\
-
-Insoluble & 56.5 & 5.1 & 38.1 & 0.3 & 25.9 & 0 & 35 & 65 \\
-
-Char & 45.6766 & 4.1397 & 39.7707 & 1.7174 & --  & 8.696 & 46.30 & 45.00 \\
-
-\hline
-\end{tabular}
-
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{Waste case ultimate and proximate analysis and corresponding HHV of lumped solid parameters used in the Aspen flowsheet. Waste lignin is modelled as a high ash Protobind with a lower reactivity/yield.}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lcccccccccc}
-\hline
-\textbf{Component} & \textbf{C (\%)} & \textbf{H (\%)} & \textbf{O (\%)} & \textbf{S (\%)} & \textbf{HHV (GJ/t)} & \textbf{Ash (\%)} & \textbf{FC (\%)} & \textbf{VM (\%)} \\
-\hline
-
-Pseudo-waste Lignin & 53.46 & 5.13 & 30.78 & 0.63 & 27.6 & 10 & 26.31 & 63.69 \\
-
-Soluble Lignin & 63.9 & 6.2 & 29.5 & 0.4 & 29.7 & 0 & 20 & 80 \\
-
-Insoluble & 56.5 & 5.1 & 38.1 & 0.3 & 25.9 & 0 & 35 & 65 \\
-
-Char & 46.16 & 4.36 & 27.21 & 0.88 & -- & 21.39 & 39.86 & 38.74 \\
-
-\hline
-\end{tabular}
-\end{table}
-
-\subsection{LHV Calculation}
-LHV of the final product ($LHV_{\text{LiMO}}$) was calculated using a weighted mixture assumption to account for heterogenous fuel composition in the model:
-
-\begin{equation*}
-    LHV_{\text{LiMO}} = x\cdot LHV_{\text{Sol}} + y\cdot LHV_{\text{MeOH}}
-\end{equation*}
-
-\noindent
-Where $x$ and $y$ are the fractions of solubilised lignin and methanol in the LiMO, respectively. Lignin LHVs were derived from literature HHV values with the following biomass correlation (Demirbas, 2007; see main text):  
-
-\begin{equation*}
-    LHV_{\text{Biomass}} = HHV - 2.535(9H+W)
-\end{equation*} 
-
-\noindent
-Where HHV is in MJ/kg, while H and W are the hydrogen and water content in wt\% of the respective biomass fraction. Since the model operates on a dry basis, the formula simplifies down to:
-
-\begin{equation*}
-    LHV_{\text{Biomass}} = HHV - 22.815H
-\end{equation*} 
-
-
-\newpage
-
-\section{SI-4: Yield-adjustment method for ash and waste lignin}
+\section{SI-1: Yield-adjustment method for ash and waste lignin}
 \label{si:ashchar}
 
 \subsection{Yield Distributions}
@@ -217,7 +73,7 @@ The formula normalises the yield by a factor of 0.98 to account for the 2\% ash 
 \subsection{Methanol Entrainment}
 It was assumed that any methanol reported missing in the experimental data not consumed in the 1.1 wt\% was entrained in the char, due to its high porosity relative to lignin. Ash and char were assumed to entrain a similar quantity of methanol, and therefore entrainment is scaled proportionally to char mass. Entrained methanol was modelled by physically removing methanol after the flash with a theoretical separator block, which slightly overestimates steam consumption.
 
-A entrainment factor, $K$ was defined to establish an estimate for how much methanol is removed per unit of char during filtration. This was defined as follows:
+A entrainment factor, $K$, was defined to establish an estimate for how much methanol is removed per unit of char during filtration:
 
 \begin{equation*}
     K = M_{\text{loss}}/M_{c}\approx0.96
@@ -229,79 +85,59 @@ A entrainment factor, $K$ was defined to establish an estimate for how much meth
     f = K \times \frac{M_{char}}{M_{\text{H2O}}+M_{\text{MeOH}}}
 \end{equation*}
 
-\noindent Where $M_{\text{H2O}}$ and $M_{\text{MeOH}}$ are the mass of methanol and water exiting the reactor. Due perfect mixing assumptions, water and methanol were assumed entrained in the same fractional composition as the main stream, hence this factor was applied to both in the SEP2 block.
-\newpage
+\noindent Where $M_{\text{H2O}}$ and $M_{\text{MeOH}}$ are the mass of methanol and water exiting the reactor. Due to perfect mixing assumptions, water and methanol were assumed entrained in the same fractional composition as the main stream, hence this factor was applied to both in the SEP2 block.
 
-\section{SI-5: Energy balance tables}
+\FloatBarrier
+\clearpage
+\begin{landscape}
+\section{SI-2: Energy balance tables}
 \label{si:energybalance}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Mass and energy balance for all process streams}
-\small
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.15}
-
-\begin{tabular}{llcccccccccc}
-\hline
-\textbf{Stream} & \textbf{Location} & \textbf{$\dot{\textbf{m}}$ (kg/h)} &  \textbf{T (\textdegree{}C)} &  \textbf{P (bar)} &  \textbf{H (MJ/h)} & \textbf{Q (MJ/h)} & \textbf{W (MJ/h)} & \textbf{$|\Delta \text{E}|$} & \textbf{Energy Balance} & \textbf{$|\Delta \text{M}|$} & \textbf{Check} \\
-
-Slurry & pump in & 97118.0 & 25.0 & 10 & -658986 & - & - & - & - & - & -- \\
-
+\caption{Mass and energy balance for all process streams.}
+\label{tab:energybalance}
+%\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+%\renewcommand{\arraystretch}{1.5}
+\fitTable{%
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+\textbf{Stream} & \textbf{Location} & \textbf{$\dot{m}$ (kg/h)} & \textbf{T (\textdegree{}C)} & \textbf{P (bar)} & \textbf{H (MJ/h)} & \textbf{Q (MJ/h)} & \textbf{W (MJ/h)} & \textbf{$|\Delta \text{E}|$} & \textbf{Energy balance} & \textbf{$|\Delta \text{M}|$} & \textbf{Check} \\
+\midrule
+Slurry & pump in & 97118.0 & 25.0 & 10 & -658986 & -- & -- & -- & -- & -- & -- \\
 Hpslurry & pump out & 97118.0 & 26.4 & 55 & -658357 & 0 & 629.20 & 0.16 & OK & 0.00 & OK \\
-
 S5 & Ryield in & 97118.0 & 200.0 & 55 & -599705 & 58652 & 0.00 & 0.20 & OK & 0.00 & OK \\
-
 Intermediate & Ryield out & 97118.0 & 200.8 & 55 & -599705 & 0 & 0.00 & 0.00 & OK & 0.00 & OK \\
-
-Consumed & Me-loss out & 852.6 & - & - & - & - & - & - & - & - & -- \\
-
-R-Exit & 60\textdegree{}C cooler in & 96265.4 & 200.8 & 55 & -593948 & 0 & 0.00 & - & - & 0.03 & OK \\
-
+Consumed & Me-loss out & 852.6 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+R-Exit & 60\textdegree{}C cooler in & 96265.4 & 200.8 & 55 & -593948 & 0 & 0.00 & -- & -- & 0.03 & OK \\
 Cooled & 60\textdegree{}C cooler out & 96265.4 & 60.0 & 55 & -643552 & -49604 & 0.00 & 0.30 & OK & 0.00 & OK \\
-
 Cond-E & 20-bar valve out & 96265.4 & 60.7 & 20 & -643552 & 0 & 0.00 & 0.00 & OK & 0.00 & OK \\
-
-Solid1 M out & filter exit & 11123.5 & - & - & - & - & - & - & - & - & -- \\
-
-S3 & 1-bar valve in & 85141.9 & 60.7 & 20 & -579935 & 0 & 0.00 & - & - & 0.00 & OK \\
-
+Solid1 M out & filter exit & 11123.5 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+S3 & 1-bar valve in & 85141.9 & 60.7 & 20 & -579935 & 0 & 0.00 & -- & -- & 0.00 & OK \\
 CLO-M & Me-Flash in & 85141.9 & 60.2 & 1 & -579935 & 0 & 0.00 & 0.00 & OK & 0.00 & OK \\
-
-Recover1 & MeFlash gases out & 35061.8 & 64.2 & 1 & -218464 & 39384 & 0.00 & - & - & - & -- \\
-
+Recover1 & MeFlash gases out & 35061.8 & 64.2 & 1 & -218464 & 39384 & 0.00 & -- & -- & -- & -- \\
 CLO-L & MeFlash liquid out & 50080.1 & 64.2 & 1 & -322088 & 0 & 0.00 & 0.70 & OK & 0.00 & OK \\
-
 Product & 40\textdegree{}C cooler out & 50080.1 & 40.0 & 1 & -325519 & -3432 & 0.00 & 0.59 & OK & 0.00 & OK \\
-
-Solid1 & dry-heat in & 11123.5 & 60.6 & 20 & -63616 & 0 & 0.00 & - & - & - & -- \\
-
+Solid1 & dry-heat in & 11123.5 & 60.6 & 20 & -63616 & 0 & 0.00 & -- & -- & -- & -- \\
 S4 & dry-heat out / PD in & 11123.5 & 90.0 & 20 & -62871 & 746 & 0.00 & 0.05 & OK & 0.00 & OK \\
-
 Solid2 & PD out / dryer in & 11123.5 & 64.2 & 1 & -62871 & 0 & 0.00 & 0.00 & OK & 0.00 & OK \\
-
-INTR & dryer liquids out & 602.2 & 64.2 & 1 & -3748 & 0 & 0.00 & - & - & - & -- \\
-
+INTR & dryer liquids out & 602.2 & 64.2 & 1 & -3748 & 0 & 0.00 & -- & -- & -- & -- \\
 Drychar & dryer solids out & 10521.3 & 64.2 & 1 & -59123 & 0 & 0.00 & 0.02 & OK & 0.04 & OK \\
-
-MeSolids & entrained in char & 3.4 & - & - & - & - & - & - & - & - & -- \\
-
-Recover2 & - & 598.7 & - & - & - & - & - & - & - & 0.00 & OK \\
-
-H2OMEOH & RadFrac in & 35660.5 & 64.2 & 1 & -222187 & 0 & 0.00 & - & - & 0.01 & OK \\
-
-Meout & RadFrac tops & 35627.5 & 44.4 & 1 & -263144 & -41466 & - & - & - & - & -- \\
-
-Water & RadFrac bottoms & 33.0 & 98.0 & 1 & -509 & - & - & 0.19 & OK & 0.00 & OK \\
-
-\hline
-\end{tabular}
-
+MeSolids & entrained in char & 3.4 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Recover2 & -- & 598.7 & -- & -- & -- & -- & -- & -- & -- & 0.00 & OK \\
+H2OMEOH & RadFrac in & 35660.5 & 64.2 & 1 & -222187 & 0 & 0.00 & -- & -- & 0.01 & OK \\
+Meout & RadFrac tops & 35627.5 & 44.4 & 1 & -263144 & -41466 & -- & -- & -- & -- & -- \\
+Water & RadFrac bottoms & 33.0 & 98.0 & 1 & -509 & -- & -- & 0.19 & OK & 0.00 & OK \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
+\end{landscape}
 
-\newpage
-
-\section{SI-6: CAPEX equipment sizing and scaling}
+\FloatBarrier
+\clearpage
+\section{SI-3: CAPEX equipment sizing and scaling}
 \label{si:reactorsizing}
 
 \subsection{Reactor Volume Sizing}
@@ -374,20 +210,22 @@ To scale the plant to full capacity, five 150 $\text{m}^3$ reactors were assumed
 \noindent A conservative estimate of the filter cost was selected using intelmarketresearch.com data on large-scale industrial rotary drum vacuum filter units. This gave an estimated cost of \$500,000 (£375,000) before Lang factor application.
 
 \newpage
-\section{SI-7: OPEX assumptions and full expenditure breakdowns}
+\section{SI-4: OPEX assumptions and full expenditure breakdowns}
 \label{si:expenditure}
 \subsection{Base Case Breakdowns}
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Base case economic breakdown at pilot scale (100,000 tonnes of soluble lignin/operating year)}
-\renewcommand{\arraystretch}{1.25}
-\normalsize
-\begin{tabular}{llcccc}
-\hline
-\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment Cost (£)} & \textbf{Installed Cost (£)} \\
-\hline
-
-\multicolumn{6}{l}{\textbf{CAPEX (Pilot)}} \\
+\caption{Base case economic breakdown at pilot scale (100,000 tonnes of soluble lignin per operating year).}
+\label{tab:si7-base-pilot}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitTable{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment cost (£)} & \textbf{Installed cost (£)} \\
+\midrule
+\multicolumn{6}{l}{\textit{CAPEX (pilot)}} \\
 
 Equipment & DISTIL-cond & - & - & 85,800 & 343,200 \\
 Equipment & DISTIL-cond acc & - & - & 30,750 & 123,000 \\
@@ -430,25 +268,27 @@ OPEX & Insurance & - & 120,771 & - & - \\
 \multicolumn{2}{l}{\textbf{CAPEX + OPEX}} & - & \textbf{181,770,270} & - & - \\
 
 \hline
-\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{454.51} & - & - & - \\
-\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{20.66} & - & - & - \\
-
-\hline
-\end{tabular}
+\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{454.51} & -- & -- & -- \\
+\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{20.66} & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
-\newpage
-\begin{table}[h]
+\clearpage
+\begin{table}[H]
 \centering
-\caption{Base case economic breakdown at full scale (1,000,000 tonnes of soluble lignin/operating year)}
-\renewcommand{\arraystretch}{1.25}
-\normalsize
-\begin{tabular}{llcccc}
-\hline
-\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment Cost (£)} & \textbf{Installed Cost (£)} \\
-\hline
-
-\multicolumn{6}{l}{\textbf{CAPEX (Full Scale)}} \\
+\caption{Base case economic breakdown at full scale (1,000,000 tonnes of soluble lignin per operating year).}
+\label{tab:si7-base-scale}
+\renewcommand{\arraystretch}{1.5}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitTable{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment cost (£)} & \textbf{Installed cost (£)} \\
+\midrule
+\multicolumn{6}{l}{\textit{CAPEX (full scale)}} \\
 
 Equipment & DISTIL-cond & - & - & 341,570 & 1,366,279 \\
 Equipment & DISTIL-cond acc & - & - & 122,416 & 489,663 \\
@@ -491,27 +331,29 @@ OPEX & Insurance & - & 657,758 & - & - \\
 \multicolumn{2}{l}{\textbf{CAPEX + OPEX}} & - & \textbf{1,784,874,757} & - & - \\
 
 \hline
-\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{446.30} & - & - & - \\
-\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{20.29} & - & - & - \\
-
-\hline
-\end{tabular}
+\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{446.30} & -- & -- & -- \\
+\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{20.29} & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
-\newpage
-\subsection{Waste Case Breakdowns}
+\clearpage
+\subsection{Waste case breakdowns}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\caption{Waste-base case economic breakdown at pilot scale (100,000 tonnes of soluble lignin/operating year)}
-\renewcommand{\arraystretch}{1.25}
-\normalsize
-\begin{tabular}{llcccc}
-\hline
-\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment Cost (£)} & \textbf{Installed Cost (£)} \\
-\hline
-
-\multicolumn{6}{l}{\textbf{CAPEX (Pilot)}} \\
+\caption{Waste-base case economic breakdown at pilot scale (100,000 tonnes of soluble lignin per operating year).}
+\label{tab:si7-waste-pilot}
+\renewcommand{\arraystretch}{1.5}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitTable{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment cost (£)} & \textbf{Installed cost (£)} \\
+\midrule
+\multicolumn{6}{l}{\textit{CAPEX (pilot)}} \\
 
 Equipment & DISTIL-cond & - & - & 85,800 & 343,200 \\
 Equipment & DISTIL-cond acc & - & - & 30,750 & 123,000 \\
@@ -554,24 +396,27 @@ OPEX & Insurance & - & 120,771 & - & - \\
 \multicolumn{2}{l}{\textbf{CAPEX + OPEX}} & - & \textbf{83,122,936} & - & - \\
 
 \hline
-\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{360.94} & - & - & - \\
-\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{16.41} & - & - & - \\
-
-\hline
-\end{tabular}
+\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{360.94} & -- & -- & -- \\
+\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{16.41} & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
 \end{table}
 
-\begin{table}[h]
+\clearpage
+\begin{table}[H]
 \centering
-\caption{Waste-base case economic breakdown at full scale (1,000,000 tonnes of soluble lignin/operating year)}
-\renewcommand{\arraystretch}{1.25}
-\normalsize
-\begin{tabular}{llcccc}
-\hline
-\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment Cost (£)} & \textbf{Installed Cost (£)} \\
-\hline
-
-\multicolumn{6}{l}{\textbf{CAPEX (Full Scale)}} \\
+\caption{Waste-base case economic breakdown at full scale (1,000,000 tonnes of soluble lignin per operating year).}
+\label{tab:si7-waste-scale}
+\renewcommand{\arraystretch}{1.5}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitTable{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Section} & \textbf{Item} & \textbf{£/tonne} & \textbf{£/year} & \textbf{Equipment cost (£)} & \textbf{Installed cost (£)} \\
+\midrule
+\multicolumn{6}{l}{\textit{CAPEX (full scale)}} \\
 
 Equipment & DISTIL-cond & - & - & 341,570 & 1,366,279 \\
 Equipment & DISTIL-cond acc & - & - & 122,416 & 489,663 \\
@@ -614,36 +459,11 @@ OPEX & Insurance & - & 657,758 & - & - \\
 \multicolumn{2}{l}{\textbf{CAPEX + OPEX}} & - & \textbf{798,401,537} & - & - \\
 
 \hline
-\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{346.69} & - & - & - \\
-\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{15.76} & - & - & - \\
-
-\hline
-\end{tabular}
-\end{table}
-\section{SI-8: Full sensitivity-analysis data}
-\label{si:sensitivity}
-
-Sensitivity of minimum selling price (MSP), carbon intensity and energy return on investment (EROI) to lignin price, methanol price, solvolysis yield, methanol recovery efficiency, feedstock ash content, biomethanol fraction and steam utility choice is reported in the main manuscript (Figs.~5--7 and associated discussion).
-
-\begin{table}[h]
-\centering
-\caption{Parameters varied in sensitivity analysis (see main text for plots).}
-\label{tab:si-sens-summary}
-\small
-\begin{tabular}{ll}
-\toprule
-\textbf{Parameter} & \textbf{Base-case range explored} \\
-\midrule
-Lignin price & Waste and technical feedstock cost uncertainty \\
-Methanol price & Grey and biomethanol market values \\
-Solvolysis yield (CLO) & 40--63.75~wt\% (scenario bounds) \\
-Methanol recovery ($B_8$, $B_9$) & 85--95\% \\
-Feedstock ash & 2--10~wt\% \\
-Biomethanol fraction & 0--100\% \\
-Process steam & Natural gas vs.\ biogas \\
-CAPEX & $-30\%$ to $+50\%$ uncertainty \\
+\multicolumn{2}{l}{MSP (£/tonne output)} & \textbf{346.69} & -- & -- & -- \\
+\multicolumn{2}{l}{MSP (£/GJ)} & \textbf{15.76} & -- & -- & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \end{document}
