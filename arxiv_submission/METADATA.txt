@@ -1,0 +1,39 @@
+arXiv submission metadata (ASCII, for the Metadata step)
+
+Submission ID: 7969871  (resume from https://arxiv.org/user )
+
+Title:
+Techno-economic and carbon-intensity assessment of lignin-methanol oil production for marine fuel applications
+
+Authors:
+Stuart Scott (1), Neal Morgan (2), Aldo Caiazzo (3), and Andrew Smallbone (1)
+((1) Durham University, Durham, UK, (2) Shell Projects and Technology, London, UK, (3) Shell Global Solutions International B.V., Amsterdam, The Netherlands)
+
+Comments:
+Submitted to Fuel (Elsevier). 33 pages, 10 figures. Supplementary information included as ancillary files.
+
+Report-no: (leave blank)
+
+Primary category:
+physics.chem-ph   (Chemical Physics)
+  Note: first-time submitter endorsement is required for this category.
+  Endorsement code emailed to andrew.smallbone@durham.ac.uk: WXJUZT
+
+Cross-list (optional, if offered):
+physics.app-ph
+
+Journal-ref: (leave blank until published)
+
+DOI: (leave blank until published)
+
+License selected:
+arXiv.org perpetual, non-exclusive license to distribute
+http://arxiv.org/licenses/nonexclusive-distrib/1.0/
+
+Abstract:
+Maritime fuel decarbonisation requires alternatives compatible with emerging methanol bunkering infrastructure, yet few lignin-derived routes have been assessed at process scale under transparent economic and carbon-intensity metrics. This study evaluates lignin-methanol oil (LiMO) - a blend of crude lignin oil from mild thermolytic solvolysis with methanol - as a methanol-compatible marine fuel pathway. A chemical process flowsheet model was developed for production of 25 wt% LiMO at 200 C, with techno-economic analysis across technical lignin (Protobind) and pseudo-waste lignin scenarios at pilot and commercial scale. Minimum selling price (MSP), carbon intensity and energy return on investment (EROI) were quantified under UK cost and emission-factor assumptions. MSP was estimated at GBP 15-21/GJ and carbon intensity at 94-105 kgCO2e/GJ; methanol dominated both cost and emissions because it serves as solvent and major fuel component. Tenfold scale-up reduced MSP by only GBP 0.37-0.65/GJ, reflecting OPEX dominance by methanol and feedstock. Waste lignin improved EROI toward unity (maximum 1.04), but most scenarios remained below net energy breakeven. LiMO is technically viable but should be framed as a methanol-enhancing or biomethanol-extending blend rather than a standalone low-carbon fuel. Meaningful improvement requires higher solvolysis yield, heat integration, char valorisation and access to low-carbon methanol and heat.
+
+Are you an author of this paper?: Yes
+
+Source zip (upload on Add Files):
+C:\Users\User\OneDrive - Durham University\Documents\GitHub\Fuel-Stuart-Scott\arxiv_limo_source.zip

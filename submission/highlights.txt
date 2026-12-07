@@ -1,0 +1,5 @@
+Aspen Plus flowsheet model for lignin–methanol oil (LiMO) marine fuel production.
+MSP estimated at £15.76–20.66/GJ across feedstock and scale scenarios.
+Methanol dominates cost and emissions as solvent and major fuel component.
+Solvolysis yield is the key lever for improving waste-lignin economics.
+LiMO is best framed as a methanol-enhancing blend, not a standalone fuel.

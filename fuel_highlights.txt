@@ -1,8 +1,0 @@
-Highlights — Fuel submission
-Techno-economic and carbon-intensity assessment of lignin–methanol oil production for marine fuel applications
-
-• Aspen Plus model developed for lignin–methanol oil marine fuel production.
-• LiMO minimum selling price estimated at £15–21/GJ across modelled cases.
-• Methanol price and solvolysis yield dominate fuel cost and carbon intensity.
-• Waste lignin improves EROI, but most scenarios remain close to unity.
-• LiMO is best framed as a methanol enhancer rather than a standalone fuel.

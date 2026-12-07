@@ -20,3 +20,12 @@
 Thumbs.db
 *.swp
 *~
+
+# Secrets and one-off automation
+pw.txt
+pwd-arxiv.txt
+**/chrome_profile/
+__pycache__/
+arxiv_submission/engrxiv_dbg/
+arxiv_submission/*state.json
+arxiv_submission/*.png

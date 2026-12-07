@@ -1,0 +1,20 @@
+DECLARATION OF COMPETING INTEREST
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+FUNDING
+This work was supported by the UK Department for Transport (DfT) as part of the UK Shipping Office for Reducing Emissions (UK SHORE) Programme, and the Engineering and Physical Sciences Research Council (EPSRC) [grant number EP/Y024605/1].
+
+DATA AVAILABILITY
+The data supporting this study are available within the article and its supplementary information. Additional Aspen Plus model files and calculation spreadsheets will be made available on reasonable request to the corresponding author.
+
+GENERATIVE AI AND WRITING TOOLS
+Generative AI tools were used only to support language editing and readability. All research design, modelling, analysis, interpretation and conclusions are the authors' own.
+
+CRediT AUTHOR STATEMENT
+Stuart Scott: Conceptualisation, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing – original draft, Visualisation.
+
+Neal Morgan: Supervision, Methodology, Writing – review & editing.
+
+Aldo Caiazzo: Supervision, Methodology, Writing – review & editing.
+
+Andrew Smallbone: Supervision, Conceptualisation, Writing – review & editing, Project administration.

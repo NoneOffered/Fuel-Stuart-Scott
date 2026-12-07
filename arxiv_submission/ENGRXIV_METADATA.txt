@@ -1,0 +1,55 @@
+engrXiv submission pack
+Live site: https://engrxiv.org/  (OSF engrXiv is closed to new submissions)
+
+PDF to upload
+  arxiv_submission/Scott_et_al_LiMO_preprint.pdf
+Supplementary
+  arxiv_submission/Scott_et_al_LiMO_SI.pdf
+
+Checklist (all yes)
+  - Legal right to submit
+  - PDF uploaded to engrXiv (not hosted elsewhere)
+  - Relevant to engineering (chemical / process / marine fuel)
+  - Conforms to https://engrxiv.org/ai-policy
+  - Understand posting is permanent
+
+Title
+Techno-economic and carbon-intensity assessment of lignin-methanol oil production for marine fuel applications
+
+Abstract
+Maritime fuel decarbonisation requires alternatives compatible with emerging methanol bunkering infrastructure, yet few lignin-derived routes have been assessed at process scale under transparent economic and carbon-intensity metrics. This study evaluates lignin-methanol oil (LiMO) - a blend of crude lignin oil from mild thermolytic solvolysis with methanol - as a methanol-compatible marine fuel pathway. A chemical process flowsheet model was developed for production of 25 wt% LiMO at 200 C, with techno-economic analysis across technical lignin (Protobind) and pseudo-waste lignin scenarios at pilot and commercial scale. Minimum selling price (MSP), carbon intensity and energy return on investment (EROI) were quantified under UK cost and emission-factor assumptions. MSP was estimated at GBP 15-21/GJ and carbon intensity at 94-105 kgCO2e/GJ; methanol dominated both cost and emissions because it serves as solvent and major fuel component. Tenfold scale-up reduced MSP by only GBP 0.37-0.65/GJ, reflecting OPEX dominance by methanol and feedstock. Waste lignin improved EROI toward unity (maximum 1.04), but most scenarios remained below net energy breakeven. LiMO is technically viable but should be framed as a methanol-enhancing or biomethanol-extending blend rather than a standalone low-carbon fuel. Meaningful improvement requires higher solvolysis yield, heat integration, char valorisation and access to low-carbon methanol and heat.
+
+Keywords
+Lignin valorisation
+Lignin-methanol oil
+Marine fuel
+Techno-economic analysis
+Methanol
+Carbon intensity
+
+Subjects
+Chemical Engineering
+(optional second) Mechanical Engineering
+
+Authors
+Stuart Scott - Department of Engineering, Durham University, Durham, UK - stuartsscott@outlook.com
+Neal Morgan - Advanced Feedstock Management, Shell Projects and Technology, London, UK - N.Morgan@shell.com
+Aldo Caiazzo - Energy Transition Campus Amsterdam, Shell Global Solutions International B.V., Amsterdam, The Netherlands - Aldo.Caiazzo@shell.com
+Andrew Smallbone (corresponding) - Department of Engineering, Durham University, Durham, UK - andrew.smallbone@durham.ac.uk - ORCID 0000-0001-7843-8967
+
+Comments / notes if a field exists
+Preprint of a manuscript submitted to Fuel (Elsevier). Supplementary information uploaded as a supporting file.
+
+License
+Prefer CC BY-NC-ND 4.0 if offered (safer with a later Elsevier transfer).
+Otherwise CC BY 4.0 (common default on engrXiv).
+
+Account to use
+Register at https://engrxiv.org/user/register
+  Given name: Andrew
+  Family name: Smallbone
+  Affiliation: Durham University
+  Country: United Kingdom
+  Email: andrew.smallbone@durham.ac.uk
+  Username: andrewsmallbone   (letters/numbers only; no dots)
+  Privacy consent: yes

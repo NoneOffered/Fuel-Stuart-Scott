@@ -1,0 +1,28 @@
+[Date]
+
+Editor-in-Chief
+Fuel
+Elsevier
+
+Dear Editor,
+
+Please consider our manuscript entitled “Techno-economic and carbon-intensity assessment of lignin–methanol oil production for marine fuel applications” for publication as a research article in Fuel.
+
+Marine fuel decarbonisation is an active area of research in your journal, and this manuscript contributes a process-level techno-economic and carbon-intensity assessment of lignin–methanol oil (LiMO) production—a methanol-compatible blend route that has received growing experimental attention but limited systematic economic analysis. The work fits Fuel’s scope in biomass-derived and alternative fuel pathways, process modelling, and the interaction between fuel production economics and greenhouse-gas performance.
+
+The principal novelty is an Aspen Plus techno-economic analysis of 25 wt% LiMO production via mild thermolytic lignin methanolysis at 200 °C, evaluated across technical lignin and pseudo-waste lignin scenarios at pilot and commercial scale under UK cost and emission-factor assumptions. Key findings include minimum selling prices of £15.76–20.66/GJ, carbon intensities of 94.7–104.5 kgCO₂e/GJ, and demonstration that methanol dominates both cost and emissions because it serves as solvent and major fuel component. Tenfold scale-up gives limited MSP reduction because operating expenditure is dominated by methanol and feedstock. The analysis concludes that LiMO is technically viable but is best framed as a methanol-enhancing or biomethanol-extending marine fuel pathway rather than a standalone low-carbon fuel.
+
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. All authors have approved the manuscript and agree with its submission to Fuel. The authors declare no competing financial interests or personal relationships that could have influenced the work reported.
+
+Corresponding author:
+Andrew Smallbone
+Department of Engineering, Durham University, Durham, UK
+Email: andrew.smallbone@durham.ac.uk
+
+Thank you for your consideration.
+
+Yours sincerely,
+
+Stuart Scott (on behalf of all authors)
+Department of Engineering, Durham University, Durham, UK
+Email: stuartsscott08@gmail.com

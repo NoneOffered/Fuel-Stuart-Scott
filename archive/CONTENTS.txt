@@ -1,0 +1,24 @@
+﻿Fuel journal — archived material
+Paper submitted to Fuel (Elsevier) on 19 August 2026.
+
+2026-06-29_original_overleaf_export.zip
+  First Overleaf export. Longer main.tex and original figure filenames.
+
+2026-07-09_Fuel_LiMO_Overleaf.zip
+  Fuel (elsarticle) Overleaf package used during the July conversion.
+
+2026-07-09_working_copy.zip
+  Last local working tree before the 19 August submitted export.
+  Contains latest_overleaf, latex (original IEEE-style source), overleaf_project,
+  latest_zip, and root_drafts (including fuel_manuscript_revised).
+  LaTeX aux files, browser profile, and credentials were omitted.
+
+build_supplementary.py
+  One-off script that split the original appendix into supplementary_information.tex.
+
+Not archived (removed as junk)
+  Editorial Manager Chrome profile (~98 MB)
+  Browser-automation probes, HTML dumps, and screenshots
+  Duplicate Overleaf checkouts (kept one zip of the 9 July tree)
+  LaTeX build artifacts (.aux, .log, .bbl, …)
+  pw.txt (plain-text credentials — do not restore into the repo)
